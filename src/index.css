@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-ink bg-paper font-sans overflow-x-hidden;
+    line-height: 1.8;
+  }
+
+  /* Hide scrollbar for a seamless, app-like magazine feel */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  * {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+}
+
+@layer components {
+  .magazine-page {
+    /* applying a strict padding: max(2vh, 4vw) */
+    padding: max(2vh, 4vw);
+    min-height: 100vh;
+    @apply border-b border-ink/20 relative;
+  }
+
+  .heading-massive {
+    @apply font-serif uppercase tracking-tight;
+    font-size: clamp(3rem, 15vw, 12rem);
+    line-height: 0.85;
+  }
+
+  .heading-large {
+    @apply font-serif uppercase tracking-tight;
+    font-size: clamp(2rem, 8vw, 6rem);
+    line-height: 0.9;
+  }
+
+  .heading-md {
+    @apply font-serif uppercase;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+  }
+}
+
+/* Base lenis styling for smooth scroll reset */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
